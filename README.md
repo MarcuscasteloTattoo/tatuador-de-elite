@@ -1,18 +1,23 @@
-# Tatuador de Elite — LP de aplicação (Tattoo Week, 20 a 22/11)
+# Tatuador de Elite — Concorra a uma vaga (análise de perfil)
 
-Landing page de captura para **Marketing para Tatuadores**: resultados em 45 dias ou o dinheiro de volta.
-O formulário é uma aplicação em 2 etapas que **qualifica** o lead antes de enviar.
-Página estática em um único `index.html`, pensada primeiro para o celular.
+Página de captura: o tatuador ou estúdio concorre a uma de 10 vagas de análise de perfil do Instagram.
+Contador de 15 minutos fixo no topo, formulário com nome, telefone (país com bandeira e máscara),
+@ do Instagram e faturamento atual. Os cadastros vão para a mesma planilha (aba **Aplicacoes**),
+com `campanha = analise-de-perfil`.
 
-## Estrutura
+A LP anterior (Tattoo Week 2026) está no histórico do repositório, no commit `d5cad8d`.
 
-```
-index.html                              página completa (HTML, CSS e JS)
-assets/equipe.jpg                       foto da equipe (da arte do estande)
-assets/og.jpg                           imagem de compartilhamento no WhatsApp
-assets/logo-tatuador-de-elite.png       logo
-integracao/apps-script-google-sheets.gs conexão opcional com Google Planilhas
-```
+## Configuração (`window.LP_CONFIG`, no início do `index.html`)
+
+| Campo | O que faz |
+|---|---|
+| `endpoint` | URL `/exec` do Apps Script da planilha. |
+| `camposExtras.campanha` | Marca os cadastros desta oferta na planilha. |
+| `minutos` | Tempo do contador (conta a partir da primeira visita e não reinicia ao recarregar; ao zerar, o formulário fecha). |
+| `instagramRedirect` | @ do Instagram para onde a pessoa vai depois de se cadastrar. Vazio = não redireciona. |
+| `segundosAteRedirecionar` | Tempo na tela de sucesso antes de ir para o Instagram. |
+
+Use `?origem=...` no link (ex.: `?origem=instagram`) para saber de onde veio cada cadastro.
 
 ## Publicar
 
