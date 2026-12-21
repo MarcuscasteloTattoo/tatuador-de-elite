@@ -17,6 +17,10 @@
    ===================================================================== */
 window.LP_CONFIG = {
   // Planilha que recebe os cadastros (Google Apps Script). Vazio = não envia.
+  // Webhook do Make que recebe cada cadastro.
+  webhookMake: "https://hook.eu2.make.com/k9inhqnixuvovt99t7pvlgw2iu2zits0",
+
+  // Planilha (Google Apps Script), cópia de segurança dos cadastros. Vazio = não envia.
   endpoint: "https://script.google.com/macros/s/AKfycbzNQ2tst5YjCo02-bBt3706LB67jiO-nVtZF4ZJHLJvpsLqzucBVydvdqx1FtwiwQJa/exec",
   formato: "json-texto",    // "json-texto" (Apps Script) | "json" | "form"
   tempoLimite: 15000,
@@ -461,7 +465,7 @@ window.LP_CONFIG = {
       return;
     }
     if ($('empresa').value) return; // robô
-    if (!C.endpoint) { aviso('O envio está indisponível no momento. Tente novamente mais tarde.'); return; }
+    if (!C.endpoint && !C.webhookMake) { aviso('O envio está indisponível no momento. Tente novamente mais tarde.'); return; }
 
     const tel = digitos($('whatsapp').value);
     const numero = pais.c === 'XX' ? tel : pais.ddi + (pais.c === 'AR' ? '9' : '') + tel;
@@ -481,17 +485,47 @@ window.LP_CONFIG = {
     const timer = ctrl ? setTimeout(() => ctrl.abort(), C.tempoLimite || 15000) : null;
     enviando = true; btn.disabled = true; btn.firstChild.nodeValue = 'Enviando… ';
 
-    fetch(C.endpoint, {
+    // 1) planilha: responde {"ok":true} quando gravou
+    const planilha = !C.endpoint ? Promise.reject(new Error('sem planilha')) : fetch(C.endpoint, {
       method: 'POST', body: c.body, signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': c.type, 'Accept': 'application/json' }
     }).then(res => res.text().then(t => {
       let j = null; try { j = t ? JSON.parse(t) : null; } catch (_) {}
-      // com Google Apps Script, só confirma quando a planilha responde {"ok":true}
       const exigeOk = C.formato === 'json-texto';
       if (!res.ok || (exigeOk && !(j && j.ok === true)) || (j && (j.ok === false || j.success === false))) {
         throw new Error((j && (j.mensagem || j.message)) || 'HTTP ' + res.status);
       }
-    })).then(() => {
+    }));
+
+    // 2) Make: campos simples (form-urlencoded), em modo no-cors; chegou à rede = entregue
+    const agora = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false }).replace(',', '');
+    const make = {
+      nome: d.nome,
+      whatsapp: d.whatsapp_formatado,
+      whatsapp_numero: d.whatsapp,
+      pais: d.pais,
+      instagram: '@' + d.instagram,
+      instagram_link: 'https://instagram.com/' + d.instagram,
+      faturamento: d.faturamento_mensal,
+      campanha: (C.camposExtras && C.camposExtras.campanha) || '',
+      origem: d.origem,
+      utm_source: d.utm_source || '', utm_medium: d.utm_medium || '', utm_campaign: d.utm_campaign || '',
+      utm_content: d.utm_content || '', utm_term: d.utm_term || '',
+      data_envio: agora,
+      pagina: d.pagina
+    };
+    const corpoMake = new URLSearchParams(make).toString();
+    const paraMake = !C.webhookMake ? Promise.reject(new Error('sem Make')) : fetch(C.webhookMake, {
+      method: 'POST', mode: 'no-cors', keepalive: true, body: corpoMake,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }
+    });
+
+    // confirma quando pelo menos um dos dois recebeu
+    Promise.allSettled([planilha, paraMake]).then(([pl, mk]) => {
+      if (pl.status === 'rejected') console.error('[planilha]', pl.reason);
+      if (mk.status === 'rejected') console.error('[Make]', mk.reason);
+      if (pl.status === 'rejected' && mk.status === 'rejected') throw pl.reason;
+    }).then(() => {
       form.hidden = true;
       $('ok-text').textContent = d.nome.split(' ')[0] + ', sua inscrição está concorrendo a uma das 10 vagas.';
       paraTimer('ok');
