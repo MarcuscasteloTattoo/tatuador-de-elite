@@ -155,8 +155,9 @@ window.LP_CONFIG = {
 
     <form id="form" novalidate aria-label="Inscrição para análise de perfil">
       <div class="field">
-        <label for="nome">Nome completo</label>
-        <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="e-nome">
+        <label for="nome">Primeiro nome</label>
+        <p class="sub" id="s-nome">Como devemos chamar você?</p>
+        <input id="nome" name="nome" type="text" autocomplete="given-name" aria-describedby="s-nome e-nome">
         <div class="err" id="e-nome"></div>
       </div>
       <div class="field">
@@ -357,8 +358,8 @@ window.LP_CONFIG = {
   const regras = {
     nome: v => {
       const n = v.trim().replace(/\s+/g, ' ');
-      if (!n) return 'Informe seu nome.';
-      if (n.length < 3 || n.split(' ').length < 2) return 'Informe nome e sobrenome.';
+      if (!n) return 'Informe seu primeiro nome.';
+      if (n.length < 2) return 'Nome muito curto.';
       return '';
     },
     whatsapp: v => {
