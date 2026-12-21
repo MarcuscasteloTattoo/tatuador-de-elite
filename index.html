@@ -103,6 +103,17 @@ window.LP_CONFIG = {
     <p>Vamos analisar o Instagram de <strong>10 tatuadores ou estúdios de tatuagem</strong> com o olhar de quem enche agenda e mostrar <strong>o que está travando novos clientes</strong> e o que ajustar primeiro.</p>
   </section>
 
+  <!-- IMAGEM -->
+  <style>
+    .shot{position:relative;margin:-14px auto -40px;width:min(88%,400px);z-index:0}
+    .shot::before{content:"";position:absolute;inset:12% 6% 18%;background:radial-gradient(closest-side,rgba(255,180,0,.28),transparent);filter:blur(18px);z-index:-1}
+    .shot img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
+    .apply{position:relative;z-index:1}
+  </style>
+  <figure class="shot">
+    <img src="assets/perfis.webp" alt="Exemplos de perfis de tatuadores no Instagram, vistos em dois celulares" width="900" height="750" fetchpriority="high">
+  </figure>
+
   <!-- FORMULÁRIO -->
   <style>
     .apply{padding:22px 16px;display:flex;flex-direction:column;gap:18px}
