@@ -14,7 +14,7 @@ A LP anterior (Tattoo Week 2026) está no histórico do repositório, no commit 
 | `webhookMake` | Webhook do Make que recebe cada cadastro (campos: nome, whatsapp, whatsapp_numero, pais, instagram, instagram_link, faturamento, campanha, origem, utm_*, data_envio, pagina). |
 | `endpoint` | URL `/exec` do Apps Script da planilha, cópia de segurança. A tela de sucesso aparece quando pelo menos um dos dois recebe. |
 | `camposExtras.campanha` | Marca os cadastros desta oferta na planilha. |
-| `minutos` | Tempo do contador (conta a partir da primeira visita e não reinicia ao recarregar; ao zerar, o formulário fecha). |
+| `minutos` | Tempo do contador (conta a partir da primeira visita e não reinicia ao recarregar; ao zerar, fica em 00:00 e o formulário continua aberto). |
 | `instagramRedirect` | @ do Instagram para onde a pessoa vai depois de se cadastrar. Vazio = não redireciona. |
 | `segundosAteRedirecionar` | Tempo na tela de sucesso antes de ir para o Instagram. |
 

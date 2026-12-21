@@ -29,7 +29,7 @@ window.LP_CONFIG = {
 
   // Contador no topo: minutos que cada visitante tem para se inscrever.
   // Conta a partir da primeira visita e não reinicia ao recarregar a página.
-  // Quando zera, o formulário fecha para aquele visitante.
+  // Quando zera, o contador fica em 00:00 e o formulário continua aberto.
   minutos: 15,
 
   // Instagram para onde a pessoa vai depois de se cadastrar (só o @, sem o @).
@@ -209,11 +209,6 @@ window.LP_CONFIG = {
         Ir para o nosso Instagram
       </a>
       <p class="micro" id="ok-seg" hidden></p>
-    </div>
-    <div class="result" id="res-fim" role="status" tabindex="-1">
-      <div class="stamp" style="background:#1D1B17;color:var(--gold);box-shadow:none;border:1.5px solid var(--line)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <h3>Tempo esgotado</h3>
-      <p>O tempo para se inscrever por esta página acabou.</p>
     </div>
   </section>
 
@@ -414,21 +409,21 @@ window.LP_CONFIG = {
   if (!fimEm) { fimEm = Date.now() + (C.minutos || 15) * 60000; try { localStorage.setItem(CHAVE, String(fimEm)); } catch (_) {} }
   let relogio = null;
   const pad = n => String(n).padStart(2, '0');
+  // ao zerar, só o contador para em 00:00; o formulário continua aceitando cadastros
   function encerra() {
-    esgotado = true; paraTimer('fim');
-    if (!form.hidden) { form.hidden = true; $('res-fim').classList.add('on'); }
+    esgotado = true; clearInterval(relogio);
+    $('t-min').textContent = '00:00';
   }
   function paraTimer(estado) {
     clearInterval(relogio);
     const bar = $('timer');
     bar.classList.add(estado);
     if (estado === 'ok') { $('t-txt').textContent = 'Inscrição enviada. Boa sorte!'; $('t-min').hidden = true; }
-    if (estado === 'fim') { $('t-txt').textContent = 'Tempo esgotado'; $('t-min').textContent = '00:00'; }
   }
   function tick() {
     const s = Math.max(0, Math.round((fimEm - Date.now()) / 1000));
     $('t-min').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
-    if (!s && !enviando) encerra();
+    if (!s) encerra();
   }
   tick(); if (!esgotado) relogio = setInterval(tick, 1000);
   $('whatsapp').addEventListener('input', function () {
@@ -454,7 +449,6 @@ window.LP_CONFIG = {
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (enviando) return;
-    if (esgotado) { encerra(); return; }
     tentou = true; aviso('');
     const falhas = ['nome', 'whatsapp', 'instagram'].filter(k => checaCampo(k));
     if (checaFat()) falhas.push('faturamento');
