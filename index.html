@@ -28,6 +28,14 @@ window.LP_CONFIG = {
   // Vai junto com cada cadastro, para separar esta oferta na planilha e no Make.
   camposExtras: { campanha: "plano-de-vendas-2027" },
 
+  // WhatsApp da equipe, só números com DDI (ex.: "5531999999999").
+  // Quem marca faturamento de R$ 10 mil para cima é levado direto para ele,
+  // com os dados já escritos na mensagem. Vazio = todos veem a tela de aprovação.
+  whatsappComercial: "5531972599897",
+  // Faixas de faturamento que vão direto para o WhatsApp.
+  faixasWhatsApp: ["R$ 10 a 20 mil", "R$ 20 a 50 mil", "+ de R$ 50 mil"],
+  segundosAteWhatsApp: 3,
+
   // Instagram para onde a pessoa vai depois de se cadastrar (só o @, sem o @).
   // Vazio = não redireciona.
   instagramRedirect: "",
@@ -252,7 +260,12 @@ window.LP_CONFIG = {
       <div class="stamp"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
       <h3>Cadastro realizado com sucesso</h3>
       <p id="ok-text"></p>
-      <p>Caso a sua inscrição seja aprovada, nossa equipe entrará em contato com você <strong>pelo WhatsApp em até 24 horas</strong> para agendar sua <strong>reunião individual e gratuita</strong>.</p>
+      <p id="ok-aprov">Caso a sua inscrição seja aprovada, nossa equipe entrará em contato com você <strong>pelo WhatsApp em até 24 horas</strong> para agendar sua <strong>reunião individual e gratuita</strong>.</p>
+      <p id="ok-prio" hidden>Seu perfil tem <strong>prioridade</strong>. Fale agora com a nossa equipe no WhatsApp para agendar sua <strong>reunião individual e gratuita</strong>.</p>
+      <a class="btn" id="ok-whats" href="#" rel="noopener" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+        Falar no WhatsApp agora
+      </a>
       <a class="btn" id="ok-ig" href="#" hidden>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>
         Ir para o nosso Instagram
@@ -539,18 +552,49 @@ window.LP_CONFIG = {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }
     });
 
+    // faturamento de R$ 10 mil para cima: WhatsApp da equipe com os dados na mensagem
+    const numEquipe = digitos(C.whatsappComercial);
+    const linkWhats = numEquipe && (C.faixasWhatsApp || []).includes(d.faturamento_mensal)
+      ? 'https://wa.me/' + numEquipe + '?text=' + encodeURIComponent(
+          'Olá! Acabei de solicitar meu Plano de Vendas 2027.\n\n' +
+          'Nome: ' + d.nome + '\n' +
+          'WhatsApp: ' + d.whatsapp_formatado + '\n' +
+          'Instagram: @' + d.instagram + '\n' +
+          'Faturamento mensal: ' + d.faturamento_mensal)
+      : '';
+
     // confirma quando pelo menos um dos dois recebeu
     Promise.allSettled([planilha, paraMake]).then(([pl, mk]) => {
       if (pl.status === 'rejected') console.error('[planilha]', pl.reason);
       if (mk.status === 'rejected') console.error('[Make]', mk.reason);
       if (pl.status === 'rejected' && mk.status === 'rejected') throw pl.reason;
-    }).then(() => {
+    }).then(() => sucesso())
+      .catch(err => {
+        if (linkWhats) { console.error('[plano de vendas]', err); sucesso(); return; } // faturamento alto nunca se perde: vai pelo WhatsApp
+        throw err;
+      }).catch(err => {
+      console.error('[plano de vendas]', err);
+      aviso(err && err.name === 'AbortError'
+        ? 'A conexão demorou demais. Verifique sua internet e tente de novo.'
+        : 'Não foi possível enviar seus dados. Tente novamente em instantes.');
+    }).finally(() => {
+      if (timer) clearTimeout(timer);
+      enviando = false; btn.disabled = false; btn.firstChild.nodeValue = TXT_BTN;
+    });
+
+    function sucesso() {
       form.hidden = true;
       $('ok-text').textContent = d.nome.split(' ')[0] + ', recebemos seu cadastro.';
+      if (linkWhats) {
+        $('ok-aprov').hidden = true; $('ok-prio').hidden = false;
+        const a = $('ok-whats'); a.href = linkWhats; a.hidden = false;
+        const seg = $('ok-seg'); seg.hidden = false; seg.textContent = 'Abrindo o WhatsApp…';
+        setTimeout(() => { location.href = linkWhats; }, (C.segundosAteWhatsApp || 3) * 1000);
+      }
       document.querySelectorAll('.intro, .art').forEach(el => { el.hidden = true; }); $('h-form').hidden = true;
       window.scrollTo({ top: 0 });
       const ig = String(C.instagramRedirect || '').trim().replace(/^@+/, '');
-      if (ig) {
+      if (ig && !linkWhats) {
         const url = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
         const a = $('ok-ig'); a.href = url; a.hidden = false;
         let falta = C.segundosAteRedirecionar || 8;
@@ -561,15 +605,7 @@ window.LP_CONFIG = {
       }
       form.reset();
       $('res-ok').classList.add('on'); $('res-ok').focus();
-    }).catch(err => {
-      console.error('[plano de vendas]', err);
-      aviso(err && err.name === 'AbortError'
-        ? 'A conexão demorou demais. Verifique sua internet e tente de novo.'
-        : 'Não foi possível enviar seus dados. Tente novamente em instantes.');
-    }).finally(() => {
-      if (timer) clearTimeout(timer);
-      enviando = false; btn.disabled = false; btn.firstChild.nodeValue = TXT_BTN;
-    });
+    }
   });
 }
 </script>
