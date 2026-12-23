@@ -1,11 +1,13 @@
-# Tatuador de Elite — Concorra a uma vaga (análise de perfil)
+# Tatuador de Elite — Plano de Vendas 2027
 
-Página de captura: o tatuador ou estúdio concorre a uma de 10 vagas de análise de perfil do Instagram.
-Contador de 15 minutos fixo no topo, formulário com nome, telefone (país com bandeira e máscara),
-@ do Instagram e faturamento atual. Os cadastros vão para a mesma planilha (aba **Aplicacoes**),
-com `campanha = analise-de-perfil`.
+Página de captura: o tatuador se cadastra para receber um Plano de Vendas Personalizado para 2027,
+entregue numa reunião individual e gratuita. Identidade preta e verde, ilustração em SVG (notebook com
+gráfico em alta e o documento do plano), três benefícios e formulário com primeiro nome, telefone
+(país com bandeira e máscara), @ do Instagram e faturamento atual. Sem cronômetro.
 
-A LP anterior (Tattoo Week 2026) está no histórico do repositório, no commit `d5cad8d`.
+Cada cadastro vai para o webhook do Make e para a planilha (aba **Aplicacoes**), com `campanha = plano-de-vendas-2027`.
+
+Versões anteriores no histórico: LP Tattoo Week (`d5cad8d`) e "Concorra a uma análise gratuita" (`bc623f2`).
 
 ## Configuração (`window.LP_CONFIG`, no início do `index.html`)
 
@@ -14,7 +16,6 @@ A LP anterior (Tattoo Week 2026) está no histórico do repositório, no commit 
 | `webhookMake` | Webhook do Make que recebe cada cadastro (campos: nome, whatsapp, whatsapp_numero, pais, instagram, instagram_link, faturamento, campanha, origem, utm_*, data_envio, pagina). |
 | `endpoint` | URL `/exec` do Apps Script da planilha, cópia de segurança. A tela de sucesso aparece quando pelo menos um dos dois recebe. |
 | `camposExtras.campanha` | Marca os cadastros desta oferta na planilha. |
-| `minutos` | Tempo do contador (conta a partir da primeira visita e não reinicia ao recarregar; ao zerar, fica em 00:00 e o formulário continua aberto). |
 | `instagramRedirect` | @ do Instagram para onde a pessoa vai depois de se cadastrar. Vazio = não redireciona. |
 | `segundosAteRedirecionar` | Tempo na tela de sucesso antes de ir para o Instagram. |
 

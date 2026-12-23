@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Análise de perfil</title>
-<meta name="claude:search" content="Página de captura da Tatuador de Elite para tatuadores concorrerem a uma de 10 vagas de análise do perfil do Instagram. Tem um contador de 15 minutos fixo no topo, um bloco de texto curto e um formulário com nome, WhatsApp, @ do Instagram e faturamento atual. Visual preto e dourado, pensado para o celular. Também chamada de landing page de diagnóstico ou formulário de lead.">
-<meta name="description" content="Concorra a uma das 10 vagas de análise de perfil para tatuadores. Preencha nome, WhatsApp, Instagram e faturamento.">
-<meta name="theme-color" content="#050505">
+<title>Plano de Vendas 2027</title>
+<meta name="claude:search" content="Página de captura da Tatuador de Elite em que tatuadores se cadastram para receber um Plano de Vendas Personalizado para 2027 numa reunião individual e gratuita. Fundo preto com degradê verde, ilustração de notebook com gráfico de crescimento e documento do plano, três benefícios e um formulário com nome, telefone com país, Instagram e faturamento. Também chamada de landing page de agendamento ou formulário de lead.">
+<meta name="description" content="Tatuador, quanto você quer faturar em 2027? Receba seu Plano de Vendas Personalizado numa reunião individual e gratuita.">
+<meta name="theme-color" content="#080B0A">
+<meta property="og:title" content="Tatuador, quanto você quer faturar em 2027?">
+<meta property="og:description" content="Receba seu Plano de Vendas Personalizado para 2027 numa reunião individual e gratuita.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script>
 /* =====================================================================
    CONFIGURAÇÃO — edite só este bloco
    ===================================================================== */
 window.LP_CONFIG = {
-  // Planilha que recebe os cadastros (Google Apps Script). Vazio = não envia.
   // Webhook do Make que recebe cada cadastro.
   webhookMake: "https://hook.eu2.make.com/k9inhqnixuvovt99t7pvlgw2iu2zits0",
 
@@ -24,13 +25,8 @@ window.LP_CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzNQ2tst5YjCo02-bBt3706LB67jiO-nVtZF4ZJHLJvpsLqzucBVydvdqx1FtwiwQJa/exec",
   formato: "json-texto",    // "json-texto" (Apps Script) | "json" | "form"
   tempoLimite: 15000,
-  // Vai junto com cada cadastro, para separar esta oferta na planilha.
-  camposExtras: { campanha: "analise-de-perfil" },
-
-  // Contador no topo: minutos que cada visitante tem para se inscrever.
-  // Conta a partir da primeira visita e não reinicia ao recarregar a página.
-  // Ao zerar, fica em 00:00 e o formulário continua aberto.
-  minutos: 15,
+  // Vai junto com cada cadastro, para separar esta oferta na planilha e no Make.
+  camposExtras: { campanha: "plano-de-vendas-2027" },
 
   // Instagram para onde a pessoa vai depois de se cadastrar (só o @, sem o @).
   // Vazio = não redireciona.
@@ -42,93 +38,159 @@ window.LP_CONFIG = {
 <style>
   :root{
     color-scheme:dark;
-    --bg:#050505; --panel:#0D0C0A; --panel-2:#15130F;
-    --fg:#FFFFFF; --muted:#CFCAC0; --soft:#9C968A;
-    --gold:#FFC21A; --gold-hi:#FFDD55; --gold-lo:#F29A00;
-    --line:rgba(255,194,26,.38); --line-soft:rgba(255,255,255,.12);
+    --bg:#080B0A; --deep:#073B27; --panel:#0B1411; --panel-2:#0E1B16;
+    --fg:#FFFFFF; --muted:#C9D6CF; --soft:#8FA39A;
+    --green:#00E676; --glow:#35FF91;
+    --line:rgba(0,230,118,.38); --line-soft:rgba(255,255,255,.12);
     --error:#FF8A7A; --error-line:#FF6B57;
     --display:'Montserrat','Arial Black',system-ui,sans-serif;
     --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    --grad:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));
   }
   *{box-sizing:border-box;min-width:0}
   html{-webkit-text-size-adjust:100%;overflow-x:clip}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(60% 40% at 0% 0%,rgba(255,170,0,.16),transparent 70%),radial-gradient(55% 35% at 100% 100%,rgba(255,170,0,.12),transparent 70%)}
+    background:radial-gradient(70% 45% at 50% -5%,rgba(7,59,39,.95),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(7,59,39,.6),transparent 70%),radial-gradient(40% 30% at 0% 60%,rgba(0,230,118,.07),transparent 70%)}
   img{max-width:100%;display:block}
   [hidden]{display:none!important}
-  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(10px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px}
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
   h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
-  .gold{color:var(--gold);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .frame{border:1.5px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 0 36px rgba(255,170,0,.08)}
+  .hl{color:var(--green);text-shadow:0 0 22px rgba(0,230,118,.45)}
+  .frame{border:1.5px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 0 40px rgba(0,230,118,.08),inset 0 1px 0 rgba(53,255,145,.08)}
 </style>
 </head>
 <body>
-
-<!-- CONTADOR FIXO -->
-<style>
-  .timer{position:sticky;top:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:6px 12px;flex-wrap:wrap;
-    padding:calc(9px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px));
-    background:var(--grad);color:#000;font-weight:700;font-size:14px;text-align:center;box-shadow:0 6px 24px rgba(255,170,0,.3)}
-  .timer b{font-family:var(--display);font-weight:900;font-size:22px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-  .timer.fim{background:#2A0F0B;color:#FFD4CC;box-shadow:none;border-bottom:1px solid var(--error-line)}
-  .timer.ok{background:#13210F;color:#CFF2C2;box-shadow:none;border-bottom:1px solid #4E8A3E}
-</style>
-<div class="timer" id="timer" role="timer" aria-live="off"><span id="t-txt">Tempo para se inscrever:</span><b id="t-min">15:00</b></div>
-
 <div class="wrap">
 
-  <!-- TEXTO -->
+  <!-- OFERTA -->
   <style>
-    .intro{display:flex;flex-direction:column;gap:12px;text-align:center;padding-top:8px}
-    .kicker{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(15px,4.4vw,18px);color:var(--muted)}
-    .intro h1{font-size:clamp(21px,6vw,30px)}
+    .intro{display:flex;flex-direction:column;gap:11px;text-align:center;padding-top:4px}
+    .intro h1{font-size:clamp(25px,7.4vw,36px)}
     .intro p{margin:0;font-size:16px;line-height:1.5;color:var(--muted);max-width:30em;margin-inline:auto}
     .intro p strong{color:var(--fg)}
+    .meet{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,230,118,.08);color:var(--glow);font-size:13.5px;font-weight:700}
+    .meet svg{flex:none}
   </style>
   <section class="intro" aria-labelledby="h1">
-    <h1 id="h1">Descubra o que está impedindo seu Instagram de <span class="gold">atrair mais clientes em 2027</span></h1>
-    <p>Vamos selecionar <strong>10 tatuadores</strong> para uma <strong>análise gratuita do Instagram</strong>, mostrando o que precisa ser ajustado para melhorar seu posicionamento e vender mais tatuagens.</p>
+    <h1 id="h1">Tatuador, quanto você quer <span class="hl">faturar em 2027?</span></h1>
+    <p>Vamos construir juntos o seu <strong>Plano de Vendas Personalizado para 2027</strong>, com metas e estratégias para atrair mais clientes, vender mais tatuagens e aumentar seu faturamento.</p>
+    <span class="meet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Entregue numa reunião individual e gratuita</span>
   </section>
 
-  <!-- IMAGEM -->
+  <!-- ILUSTRAÇÃO -->
   <style>
-    .shot{position:relative;margin:-12px auto -44px;width:min(75%,340px);z-index:0}
-    .shot::before{content:"";position:absolute;inset:12% 6% 18%;background:radial-gradient(closest-side,rgba(255,180,0,.28),transparent);filter:blur(18px);z-index:-1}
-    .shot img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
-    .apply{position:relative;z-index:1}
+    .art{margin:-6px auto -8px;width:min(84%,390px)}
+    .art svg{display:block;width:100%;height:auto;overflow:visible}
+    @keyframes flutua{50%{transform:translateY(-5px)}}
+    .art .nota{animation:flutua 5s ease-in-out infinite}
+    .art .nota.b{animation-delay:-1.6s}.art .nota.c{animation-delay:-3.2s}
   </style>
-  <figure class="shot">
-    <img src="assets/perfis.webp" alt="Exemplos de perfis de tatuadores no Instagram, vistos em dois celulares" width="900" height="750" fetchpriority="high">
+  <figure class="art" role="img" aria-label="Notebook com painel de faturamento em crescimento, ao lado do documento Plano de Vendas 2027 e de algumas notas de dinheiro">
+    <svg viewBox="0 0 480 300" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-luz" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#00E676" stop-opacity=".32"/><stop offset="1" stop-color="#00E676" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g-tela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1E17"/><stop offset="1" stop-color="#06110D"/></linearGradient>
+        <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00E676" stop-opacity=".38"/><stop offset="1" stop-color="#00E676" stop-opacity="0"/></linearGradient>
+        <linearGradient id="g-nota" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F4A30"/><stop offset="1" stop-color="#08291B"/></linearGradient>
+        <filter id="f-brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="f-suave" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+        <g id="nota">
+          <rect width="96" height="48" rx="6" fill="url(#g-nota)" stroke="#1E8A55" stroke-width="1.2"/>
+          <rect x="6" y="6" width="84" height="36" rx="4" fill="none" stroke="#2BB673" stroke-opacity=".45"/>
+          <circle cx="48" cy="24" r="12" fill="none" stroke="#35FF91" stroke-opacity=".7"/>
+          <text x="48" y="28.5" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="12" fill="#35FF91">R$</text>
+          <circle cx="16" cy="24" r="3" fill="#2BB673" fill-opacity=".6"/><circle cx="80" cy="24" r="3" fill="#2BB673" fill-opacity=".6"/>
+        </g>
+      </defs>
+
+      <ellipse cx="240" cy="160" rx="230" ry="130" fill="url(#g-luz)"/>
+
+      <!-- notas flutuando -->
+      <g class="nota"><use href="#nota" transform="translate(18 34) rotate(-16 48 24) scale(.9)" opacity=".85"/></g>
+      <g class="nota b"><use href="#nota" transform="translate(392 18) rotate(14 48 24) scale(.7)" opacity=".6"/></g>
+      <g class="nota c"><use href="#nota" transform="translate(4 206) rotate(10 48 24) scale(.62)" opacity=".45" filter="url(#f-suave)"/></g>
+
+      <!-- notebook -->
+      <rect x="92" y="30" width="296" height="186" rx="11" fill="#0C1612" stroke="#21463A" stroke-width="1.5"/>
+      <rect x="101" y="39" width="278" height="168" rx="5" fill="url(#g-tela)"/>
+      <text x="116" y="60" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="#8FA39A">Faturamento</text>
+      <rect x="326" y="49" width="40" height="16" rx="8" fill="#00E676" fill-opacity=".16" stroke="#00E676" stroke-opacity=".6"/>
+      <text x="346" y="60.5" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="9.5" font-weight="800" fill="#35FF91">2027</text>
+      <g stroke="#FFFFFF" stroke-opacity=".06"><path d="M116 92H366M116 122H366M116 152H366M116 182H366"/></g>
+      <g fill="#00E676" fill-opacity=".2">
+        <rect x="120" y="176" width="14" height="20" rx="2"/><rect x="150" y="168" width="14" height="28" rx="2"/><rect x="180" y="170" width="14" height="26" rx="2"/><rect x="210" y="158" width="14" height="38" rx="2"/>
+        <rect x="240" y="148" width="14" height="48" rx="2"/><rect x="270" y="138" width="14" height="58" rx="2"/><rect x="300" y="124" width="14" height="72" rx="2"/><rect x="330" y="106" width="14" height="90" rx="2"/>
+      </g>
+      <path d="M127 172 157 164 187 166 217 152 247 142 277 132 307 116 337 98 356 86 V196 H127Z" fill="url(#g-area)"/>
+      <path d="M127 172 157 164 187 166 217 152 247 142 277 132 307 116 337 98 356 86" fill="none" stroke="#35FF91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5" filter="url(#f-brilho)"/>
+      <path d="M127 172 157 164 187 166 217 152 247 142 277 132 307 116 337 98 356 86" fill="none" stroke="#35FF91" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="356" cy="86" r="10" fill="#35FF91" fill-opacity=".22"/><circle cx="356" cy="86" r="4.5" fill="#35FF91"/>
+      <path d="M356 72V52M348 60l8-8 8 8" fill="none" stroke="#35FF91" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+      <path d="M66 216H414L436 234Q439 242 430 242H50Q41 242 44 234Z" fill="#14211C" stroke="#21463A" stroke-width="1.5"/>
+      <rect x="212" y="216" width="56" height="6" rx="3" fill="#0C1612"/>
+
+      <!-- documento Plano de Vendas 2027 -->
+      <g transform="translate(318 132) rotate(6)">
+        <rect x="4" y="6" width="142" height="152" rx="12" fill="#000" opacity=".45" filter="url(#f-brilho)"/>
+        <rect width="142" height="152" rx="12" fill="#0E1B16" stroke="#00E676" stroke-opacity=".7" stroke-width="1.4"/>
+        <path d="M0 12A12 12 0 0 1 12 0H130A12 12 0 0 1 142 12V40H0Z" fill="#00E676" fill-opacity=".14"/>
+        <text x="14" y="19" font-family="Montserrat,Arial,sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF" letter-spacing=".3">PLANO DE VENDAS</text>
+        <text x="14" y="33" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="900" fill="#35FF91">2027</text>
+        <g font-family="Inter,Arial,sans-serif" font-size="8.5" fill="#C9D6CF">
+          <circle cx="20" cy="58" r="6" fill="#00E676"/><path d="M17 58l2 2 4-4" fill="none" stroke="#080B0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="61">Metas de faturamento</text>
+          <circle cx="20" cy="80" r="6" fill="#00E676"/><path d="M17 80l2 2 4-4" fill="none" stroke="#080B0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="83">Atração de clientes</text>
+          <circle cx="20" cy="102" r="6" fill="#00E676"/><path d="M17 102l2 2 4-4" fill="none" stroke="#080B0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="105">Plano de ação</text>
+        </g>
+        <rect x="14" y="124" width="114" height="8" rx="4" fill="#FFFFFF" fill-opacity=".08"/>
+        <rect x="14" y="124" width="82" height="8" rx="4" fill="#00E676"/>
+        <text x="14" y="145" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="600" fill="#8FA39A">Meta anual</text>
+      </g>
+
+      <!-- cifras discretas -->
+      <g font-family="Montserrat,Arial,sans-serif" font-weight="800" fill="#35FF91">
+        <text x="58" y="150" font-size="16" opacity=".35">R$</text>
+        <text x="448" y="120" font-size="13" opacity=".3">R$</text>
+        <text x="78" y="276" font-size="11" opacity=".22">R$</text>
+      </g>
+    </svg>
   </figure>
+
+  <!-- BENEFÍCIOS -->
+  <style>
+    .bens{list-style:none;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:7px;width:fit-content;max-width:100%}
+    .bens li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.3}
+    .bens svg{flex:none}
+  </style>
+  <ul class="bens" aria-label="O que você recebe">
+    <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00E676"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#080B0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Definição das suas metas de faturamento.</li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00E676"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#080B0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Estratégias para atrair mais clientes qualificados.</li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00E676"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#080B0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Plano de ação para vender mais tatuagens.</li>
+  </ul>
 
   <!-- FORMULÁRIO -->
   <style>
-    .apply{padding:18px 16px;display:flex;flex-direction:column;gap:14px}
-    .tag{align-self:center;padding:8px 18px;border-radius:10px;background:var(--grad);color:#000;font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(15px,4.6vw,19px);line-height:1.1;text-align:center;box-shadow:0 0 24px rgba(255,180,0,.32)}
-    .perks{margin:-6px 0 0;text-align:center;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.45}
-    .perks{display:flex;flex-direction:column;align-items:center;gap:2px}
+    .apply{padding:18px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+    .tag{margin:0;text-align:center;font-size:clamp(18px,5.4vw,23px)}
+    .perks{margin:-6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.45}
     .perks i{font-style:normal;white-space:nowrap}
-    .perks span{color:var(--gold);margin:0 3px}
+    .perks span{color:var(--green);margin:0 3px}
     form{display:flex;flex-direction:column;gap:16px}
     .field{display:flex;flex-direction:column;gap:6px}
     .field label,.ql{font-weight:700;font-size:15px}
-    .field label small{font-weight:400;color:var(--soft)}
-    .field input{width:100%;height:54px;padding:0 15px;border-radius:11px;border:1.5px solid var(--line-soft);background:#0A0A09;color:var(--fg);font:inherit;font-size:17px;outline:none;transition:border-color .12s,box-shadow .12s}
-    .field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,194,26,.22)}
-    .field input[aria-invalid="true"]{border-color:var(--error-line)}
     .sub{margin:-3px 0 1px;font-size:13.5px;line-height:1.4;color:var(--soft)}
+    .field input{width:100%;height:54px;padding:0 15px;border-radius:11px;border:1.5px solid var(--line-soft);background:#070C0A;color:var(--fg);font:inherit;font-size:17px;outline:none;transition:border-color .12s,box-shadow .12s}
+    .field input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,230,118,.22)}
+    .field input[aria-invalid="true"]{border-color:var(--error-line)}
     .tel{position:relative;display:flex;gap:8px}
-    .pais{flex:none;height:54px;display:flex;align-items:center;gap:7px;padding:0 11px;border-radius:11px;border:1.5px solid var(--line-soft);background:#0A0A09;color:var(--fg);font:600 16px var(--body);font-variant-numeric:tabular-nums;cursor:pointer}
-    .pais:focus-visible,.pais[aria-expanded="true"]{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(255,194,26,.22)}
+    .pais{flex:none;height:54px;display:flex;align-items:center;gap:7px;padding:0 11px;border-radius:11px;border:1.5px solid var(--line-soft);background:#070C0A;color:var(--fg);font:600 16px var(--body);font-variant-numeric:tabular-nums;cursor:pointer}
+    .pais:focus-visible,.pais[aria-expanded="true"]{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(0,230,118,.22)}
     .flag{flex:none;width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
     .tel input{flex:1}
-    .lista{position:absolute;left:0;top:60px;z-index:20;width:min(100%,330px);max-height:min(300px,50vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#141210;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.65)}
+    .lista{position:absolute;left:0;top:60px;z-index:20;width:min(100%,330px);max-height:min(300px,50vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#0B1411;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.65)}
     .lista li{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:15px}
-    .lista li:hover,.lista li.on{background:rgba(255,194,26,.12)}
-    .lista li[aria-selected="true"]{color:var(--gold);font-weight:700}
+    .lista li:hover,.lista li.on{background:rgba(0,230,118,.12)}
+    .lista li[aria-selected="true"]{color:var(--glow);font-weight:700}
     .lista .d{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums}
     .pre{position:relative}
     .pre b{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:600;pointer-events:none}
@@ -137,9 +199,9 @@ window.LP_CONFIG = {
     .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
     .opt{position:relative;display:block;cursor:pointer}
     .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-    .opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;height:100%;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line-soft);background:#0A0A09;font-size:15px;line-height:1.25;transition:border-color .12s,background .12s}
-    .opt:hover span{border-color:rgba(255,194,26,.55)}
-    .opt input:checked + span{border-color:var(--gold);background:rgba(255,194,26,.12);color:var(--gold);font-weight:700}
+    .opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;height:100%;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line-soft);background:#070C0A;font-size:15px;line-height:1.25;transition:border-color .12s,background .12s}
+    .opt:hover span{border-color:rgba(0,230,118,.55)}
+    .opt input:checked + span{border-color:var(--green);background:rgba(0,230,118,.12);color:var(--glow);font-weight:700}
     .opt input:focus-visible + span{outline:3px solid #fff;outline-offset:2px}
     .q.bad .opt span{border-color:rgba(255,107,87,.7)}
     .err{display:none;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--error)}
@@ -147,23 +209,23 @@ window.LP_CONFIG = {
     .err svg{flex:none;margin-top:1px}
     .alert{display:none;margin:0;padding:12px 14px;border:1px solid var(--error-line);border-radius:11px;font-size:14.5px;color:var(--error)}
     .alert.on{display:block}
-    .btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:14px 12px;border:0;border-radius:12px;cursor:pointer;background:var(--grad);color:#000;font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(13px,3.7vw,17px);line-height:1.15;box-shadow:0 10px 30px rgba(255,170,0,.28),0 0 0 1px rgba(255,230,140,.6) inset;transition:transform .12s}
-    .btn:hover{transform:translateY(-1px)}
+    .btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:14px 12px;border:0;border-radius:12px;cursor:pointer;background:var(--green);color:#000;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(13px,3.8vw,17px);line-height:1.15;box-shadow:0 0 0 1px rgba(53,255,145,.7) inset,0 8px 28px rgba(0,230,118,.35),0 0 46px rgba(0,230,118,.18);transition:transform .12s,box-shadow .12s,background .12s}
+    .btn:hover{background:var(--glow);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(53,255,145,.9) inset,0 10px 32px rgba(0,230,118,.45),0 0 60px rgba(0,230,118,.25)}
     .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
     .btn[disabled]{opacity:.65;cursor:progress}
     .micro{margin:0;text-align:center;font-size:13px;color:var(--soft)}
     .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-    .result{display:none;flex-direction:column;gap:16px;text-align:center;align-items:center;padding-block:8px}
+    .result{display:none;flex-direction:column;gap:14px;text-align:center;align-items:center;padding-block:8px}
     .result.on{display:flex}
-    .result h3{font-size:clamp(24px,7vw,30px)}
+    .result h3{font-size:clamp(22px,6.6vw,28px)}
     .result p{margin:0;color:var(--muted);font-size:16px}
-    .stamp{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#000;box-shadow:0 0 40px rgba(255,180,0,.45)}
+    .result p strong{color:var(--fg)}
+    .stamp{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#000;box-shadow:0 0 40px rgba(0,230,118,.45)}
   </style>
   <section class="apply frame" id="aplicar" aria-labelledby="h-form">
-    <h2 class="tag" id="h-form">Concorra a uma análise gratuita</h2>
-    <p class="perks"><i>100% gratuito <span aria-hidden="true">•</span> Apenas 10 vagas</i><i>Inscrição em menos de 1 minuto</i></p>
-
-    <form id="form" novalidate aria-label="Inscrição para análise de perfil">
+    <h2 class="tag" id="h-form">Receba seu <span class="hl">Plano de Vendas 2027</span></h2>
+    <p class="perks"><i>100% gratuito <span aria-hidden="true">•</span> Reunião individual <span aria-hidden="true">•</span></i><i>Plano personalizado</i></p>
+    <form id="form" novalidate aria-label="Cadastro para o Plano de Vendas 2027">
       <div class="field">
         <label for="nome">Primeiro nome</label>
         <p class="sub" id="s-nome">Como devemos chamar você?</p>
@@ -189,7 +251,7 @@ window.LP_CONFIG = {
       </div>
       <div class="q" data-q="faturamento">
         <span class="ql" id="l-fat">Faturamento mensal atual</span>
-        <p class="sub" id="s-fat">Precisamos entender se as suas vendas estão acompanhando a qualidade do seu perfil.</p>
+        <p class="sub" id="s-fat">Para definirmos metas realistas no seu plano.</p>
         <div class="opts" role="radiogroup" aria-labelledby="l-fat" aria-describedby="s-fat e-faturamento">
           <label class="opt"><input type="radio" id="fat-1" name="faturamento" value="Até R$ 10 mil"><span>Até R$ 10 mil</span></label>
           <label class="opt"><input type="radio" id="fat-2" name="faturamento" value="R$ 10 a 20 mil"><span>R$ 10 a 20 mil</span></label>
@@ -201,15 +263,15 @@ window.LP_CONFIG = {
       <div class="hp" aria-hidden="true"><label for="empresa">Não preencha</label><input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></div>
 
       <p class="alert" id="alerta" role="alert"></p>
-      <button class="btn" type="submit" id="btn">Quero concorrer a uma vaga <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="micro">Seus dados são usados só para a seleção e para falar com você.</p>
+      <button class="btn" type="submit" id="btn">Quero meu plano de vendas <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="micro">Seus dados são usados só para agendar sua reunião e falar com você.</p>
     </form>
 
     <div class="result" id="res-ok" role="status" tabindex="-1">
       <div class="stamp"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
       <h3>Cadastro realizado com sucesso</h3>
       <p id="ok-text"></p>
-      <p>Caso você seja selecionado, nossa equipe entrará em contato com você <strong style="color:var(--fg)">pelo WhatsApp em até 24 horas</strong>. Se você não receber o contato nesse prazo, é porque o seu cadastro não foi aprovado desta vez.</p>
+      <p>Nossa equipe vai chamar você <strong>pelo WhatsApp em até 24 horas</strong> para agendar sua <strong>reunião individual e gratuita</strong>, onde você recebe o seu Plano de Vendas 2027.</p>
       <a class="btn" id="ok-ig" href="#" hidden>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>
         Ir para o nosso Instagram
@@ -219,8 +281,8 @@ window.LP_CONFIG = {
   </section>
 
   <!-- RODAPÉ -->
-  <style>footer{display:flex;justify-content:center;padding-top:8px}footer img{width:112px;height:auto;border-radius:6px;opacity:.95}</style>
-  <footer><img src="assets/logo-tatuador-de-elite.png" alt="Tatuador de Elite" width="133" height="53"></footer>
+  <style>footer{display:flex;justify-content:center;padding-top:6px}footer img{width:110px;height:auto;opacity:.8}</style>
+  <footer><img src="assets/logo-branco.png" alt="Tatuador de Elite" width="399" height="159" loading="lazy"></footer>
 </div>
 
 <script>
@@ -406,32 +468,8 @@ window.LP_CONFIG = {
     if (t) alerta.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
-  let tentou = false, enviando = false, esgotado = false;
+  let tentou = false, enviando = false;
 
-  // ---------- contador fixo ----------
-  const CHAVE = 'te-analise-fim';
-  const lerFim = () => { try { return +localStorage.getItem(CHAVE) || 0; } catch (_) { return 0; } };
-  let fimEm = lerFim();
-  if (!fimEm) { fimEm = Date.now() + (C.minutos || 15) * 60000; try { localStorage.setItem(CHAVE, String(fimEm)); } catch (_) {} }
-  let relogio = null;
-  const pad = n => String(n).padStart(2, '0');
-  // ao zerar, só o contador para em 00:00; o formulário continua aceitando cadastros
-  function encerra() {
-    esgotado = true; clearInterval(relogio);
-    $('t-min').textContent = '00:00';
-  }
-  function paraTimer(estado) {
-    clearInterval(relogio);
-    const bar = $('timer');
-    bar.classList.add(estado);
-    if (estado === 'ok') { $('t-txt').textContent = 'Inscrição enviada. Boa sorte!'; $('t-min').hidden = true; }
-  }
-  function tick() {
-    const s = Math.max(0, Math.round((fimEm - Date.now()) / 1000));
-    $('t-min').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
-    if (!s) encerra();
-  }
-  tick(); if (!esgotado) relogio = setInterval(tick, 1000);
   $('whatsapp').addEventListener('input', function () {
     const noFim = this.selectionStart === this.value.length;
     formataTel();
@@ -527,9 +565,8 @@ window.LP_CONFIG = {
       if (pl.status === 'rejected' && mk.status === 'rejected') throw pl.reason;
     }).then(() => {
       form.hidden = true;
-      $('ok-text').textContent = d.nome.split(' ')[0] + ', sua inscrição está concorrendo a uma das 10 vagas.';
-      paraTimer('ok');
-      document.querySelector('.intro').hidden = true; $('h-form').hidden = true;
+      $('ok-text').textContent = d.nome.split(' ')[0] + ', recebemos seu cadastro.';
+      document.querySelectorAll('.intro, .art, .bens, .perks').forEach(el => { el.hidden = true; }); $('h-form').hidden = true;
       window.scrollTo({ top: 0 });
       const ig = String(C.instagramRedirect || '').trim().replace(/^@+/, '');
       if (ig) {
@@ -544,7 +581,7 @@ window.LP_CONFIG = {
       form.reset();
       $('res-ok').classList.add('on'); $('res-ok').focus();
     }).catch(err => {
-      console.error('[análise de perfil]', err);
+      console.error('[plano de vendas]', err);
       aviso(err && err.name === 'AbortError'
         ? 'A conexão demorou demais. Verifique sua internet e tente de novo.'
         : 'Não foi possível enviar seus dados. Tente novamente em instantes.');
