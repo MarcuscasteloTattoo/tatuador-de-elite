@@ -9,7 +9,7 @@ Cada cadastro vai para o webhook do Make e para a planilha (aba **Aplicacoes**),
 
 Depois do cadastro:
 - **Até R$ 10 mil:** tela "Caso a sua inscrição seja aprovada, nossa equipe entrará em contato pelo WhatsApp em até 24 horas".
-- **R$ 10 mil para cima:** tela de prioridade + botão e redirecionamento (3 s) para o WhatsApp da equipe (`whatsappComercial`),
+- **R$ 10 mil para cima:** tela de prioridade + botão e redirecionamento (~1 s) para o WhatsApp da equipe (`whatsappComercial`),
   com nome, WhatsApp, Instagram e faturamento já na mensagem. Se a internet falhar no envio, vai para o WhatsApp mesmo assim.
 
 Versões anteriores no histórico: LP Tattoo Week (`d5cad8d`) e "Concorra a uma análise gratuita" (`bc623f2`).

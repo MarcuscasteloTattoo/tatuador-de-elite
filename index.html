@@ -34,7 +34,7 @@ window.LP_CONFIG = {
   whatsappComercial: "5531972599897",
   // Faixas de faturamento que vão direto para o WhatsApp.
   faixasWhatsApp: ["R$ 10 a 20 mil", "R$ 20 a 50 mil", "+ de R$ 50 mil"],
-  segundosAteWhatsApp: 3,
+  segundosAteWhatsApp: 1,
 
   // Instagram para onde a pessoa vai depois de se cadastrar (só o @, sem o @).
   // Vazio = não redireciona.
@@ -519,7 +519,7 @@ window.LP_CONFIG = {
 
     // 1) planilha: responde {"ok":true} quando gravou
     const planilha = !C.endpoint ? Promise.reject(new Error('sem planilha')) : fetch(C.endpoint, {
-      method: 'POST', body: c.body, signal: ctrl ? ctrl.signal : undefined,
+      method: 'POST', keepalive: true, body: c.body, signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': c.type, 'Accept': 'application/json' }
     }).then(res => res.text().then(t => {
       let j = null; try { j = t ? JSON.parse(t) : null; } catch (_) {}
@@ -564,11 +564,14 @@ window.LP_CONFIG = {
       : '';
 
     // confirma quando pelo menos um dos dois recebeu
-    Promise.allSettled([planilha, paraMake]).then(([pl, mk]) => {
-      if (pl.status === 'rejected') console.error('[planilha]', pl.reason);
-      if (mk.status === 'rejected') console.error('[Make]', mk.reason);
-      if (pl.status === 'rejected' && mk.status === 'rejected') throw pl.reason;
-    }).then(() => sucesso())
+    // segue assim que o primeiro dos dois confirmar (o Make costuma responder na hora);
+    // o outro termina em segundo plano (keepalive), mesmo se a pessoa sair da página
+    planilha.catch(e => console.error('[planilha]', e));
+    paraMake.catch(e => console.error('[Make]', e));
+    const primeiro = Promise.any([planilha, paraMake]).catch(e => { throw (e && e.errors && e.errors[0]) || e; });
+    // faturamento alto não espera mais de 1,5 s para ir ao WhatsApp
+    const espera = linkWhats ? Promise.race([primeiro, new Promise(r => setTimeout(r, 1500))]) : primeiro;
+    espera.then(() => sucesso())
       .catch(err => {
         if (linkWhats) { console.error('[plano de vendas]', err); sucesso(); return; } // faturamento alto nunca se perde: vai pelo WhatsApp
         throw err;
