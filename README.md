@@ -2,7 +2,7 @@
 
 Página de captura: o tatuador se cadastra para receber um Plano de Vendas Personalizado para 2027,
 entregue numa reunião individual e gratuita. Identidade preta e verde, ilustração em SVG (notebook com
-gráfico em alta e o documento do plano), três benefícios e formulário com primeiro nome, telefone
+gráfico em alta e o documento do plano) e formulário com primeiro nome, telefone
 (país com bandeira e máscara), @ do Instagram e faturamento atual. Sem cronômetro.
 
 Cada cadastro vai para o webhook do Make e para a planilha (aba **Aplicacoes**), com `campanha = plano-de-vendas-2027`.
